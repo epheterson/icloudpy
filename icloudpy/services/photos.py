@@ -689,6 +689,11 @@ class PhotoAlbum:
                 "resOriginalVidComplFileType",
                 "resOriginalVidComplFingerprint",
                 "resOriginalVidComplRes",
+                "resVidComplWidth",
+                "resVidComplHeight",
+                "resVidComplFileType",
+                "resVidComplFingerprint",
+                "resVidComplRes",
                 "isDeleted",
                 "isExpunged",
                 "dateExpunged",
@@ -802,6 +807,10 @@ class PhotoAsset:
         # keys are silently skipped by `versions` since the underlying fields
         # are absent.
         "live_video_original": "resOriginalVidCompl",
+        # The movie Apple renders when an edit changes it (a trim, a filter, a
+        # crop). It is on the asset record; an edit that leaves the movie alone
+        # has none, and the original movie still belongs to the still.
+        "live_video_full": "resVidCompl",
         "live_video_medium": "resVidMed",
         "live_video_thumb": "resVidSmall",
     }

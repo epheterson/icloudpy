@@ -1446,6 +1446,30 @@ class TestLivePhotoVersions(unittest.TestCase):
         assert "live_video_medium" in asset.versions
         assert "live_video_thumb" in asset.versions
 
+    def test_edited_live_photo_exposes_its_edited_movie(self):
+        """An edit that changes the movie carries it on the asset record, beside the edited still."""
+        asset_record = _make_asset_record()
+        asset_record["fields"].update(
+            _photo_field(
+                "resVidCompl",
+                size=1_500_000,
+                url="https://example.invalid/edited.mov",
+                file_type="com.apple.quicktime-movie",
+            ),
+        )
+        asset = PhotoAsset(service=None, master_record=self._live_photo_master(), asset_record=asset_record)
+        assert asset.versions["live_video_full"]["url"] == "https://example.invalid/edited.mov"
+        assert asset.versions["live_video_full"]["size"] == 1_500_000
+        assert asset.versions["live_video_original"]["url"] == "https://example.invalid/live.mov"
+
+    def test_live_photo_without_an_edited_movie_has_no_such_version(self):
+        asset = PhotoAsset(
+            service=None,
+            master_record=self._live_photo_master(),
+            asset_record=_make_asset_record(),
+        )
+        assert "live_video_full" not in asset.versions
+
     def test_plain_photo_has_no_live_video_versions(self):
         """A still photo with no Live Photo .mov in CloudKit must not surface live_video_* keys."""
         master = _make_master("plain.heic", "public.heic", _photo_field("resOriginal"))
