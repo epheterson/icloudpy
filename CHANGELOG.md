@@ -15,6 +15,9 @@ release, including older ones, are on the
 
 ### Added
 
+- An edited Live Photo's own movie, as the version `live_video_full`. Apple
+  renders a new movie for most edits, and only that one pairs with the edited
+  still. It is absent when the edit left the movie alone.
 - Shared Albums: `api.shared_albums` lists the Shared Albums the account owns or
   subscribes to, and the photos and videos in each. `changes()` returns the
   albums with what changed since a saved `rootctag`, `views()` fills in each
